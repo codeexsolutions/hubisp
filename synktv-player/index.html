@@ -1,14 +1,25 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-    <!-- Só nesta cópia de deploy (synkisp.com.br/synktv-player): sem isso,
-         visitar a URL sem a barra final faz os caminhos relativos (logo,
-         favicon) resolverem contra a raiz do domínio, não a subpasta. -->
-    <base href="/synktv-player/" />
     <meta charset="UTF-8" />
+    <script>
+      // Navegador (http/https): rotas limpas (dominio/filme/123). Sem isto, os
+      // caminhos relativos ("./synk-logo.svg", "./assets/…") seriam lidos a
+      // partir de /filme/ e quebrariam. Nas TVs o app roda de arquivo
+      // (file://) com rota de # — lá não muda nada.
+      // Só nesta cópia de deploy (synkisp.com.br/synktv-player): a raiz
+      // real do app é essa subpasta, não o domínio inteiro.
+      if (/^https?:$/.test(location.protocol)) document.write('<base href="/synktv-player/">');
+    </script>
     <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0, user-scalable=no" />
     <title>Synk TV</title>
-    <link rel="icon" type="image/png" href="./synk-logo.png" />
+    <!-- Favicon (aba do navegador). Caminho relativo "./": nas TVs o app abre
+         de arquivo local (file://), onde "/" não é a pasta do app. -->
+    <link rel="icon" href="./favicon.ico?v=2" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png?v=2" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2" />
+    <meta name="theme-color" content="#05070B" />
     <style>
       html, body, #root { width: 100%; height: 100%; margin: 0; background: #05070B; overflow: hidden; }
       * { box-sizing: border-box; }
@@ -31,24 +42,27 @@
       @keyframes skPulso { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
       #splash .modo { display: none; }
       #splash.home .modo-home, #splash.onboarding .modo-onboarding { display: block; }
-      #splash .lateral { position: absolute; top: 0; left: 0; bottom: 0; width: 76px; background: #090D15; border-right: 1px solid #161D2A; }
+      /* cartão do Destaque (components/Destaque.tsx: topo 64+6, lados 16, 410 de altura) */
+      #splash .cartao { position: absolute; left: 16px; top: 70px; width: 1248px; height: 410px; border-radius: 18px;
+        background: #0B0F17; border: 1px solid rgba(255,255,255,.08); }
       #splash .marca { position: absolute; top: 0; left: 0; bottom: 0; width: 440px; border-right: 1px solid #141A26;
         background: #090D15; background-image: radial-gradient(ellipse at 0% 0%, rgba(37,99,235,.25) 0%, rgba(5,7,11,0) 65%); }
       #splash img.logo { position: absolute; object-fit: contain; }
     </style>
-    <script defer src="/synktv-player/assets/index-BDkP9nDA.js"></script>
+    <script defer src="./assets/index-BzYDwqJB.js"></script>
   </head>
   <body>
     <div id="splash">
       <div class="canvas">
         <div class="modo modo-home">
-          <div class="lateral"></div>
-          <img class="logo splash-logo" src="./synk-logo.png" alt="" style="left:18px;top:22px;width:40px;height:40px;border-radius:10px" />
-          <div class="pulso"><div class="o" style="left:27px;top:105px;width:22px;height:22px;border-radius:6px"></div><div class="o" style="left:27px;top:159px;width:22px;height:22px;border-radius:6px"></div><div class="o" style="left:27px;top:213px;width:22px;height:22px;border-radius:6px"></div><div class="o" style="left:27px;top:267px;width:22px;height:22px;border-radius:6px"></div><div class="o" style="left:27px;top:321px;width:22px;height:22px;border-radius:6px"></div><div class="o" style="left:27px;top:585px;width:22px;height:22px;border-radius:6px"></div><div class="o" style="left:27px;top:627px;width:22px;height:22px;border-radius:6px"></div><div class="o" style="left:27px;top:669px;width:22px;height:22px;border-radius:6px"></div><div class="o" style="left:104px;top:28px;width:120px;height:22px;border-radius:6px"></div><div class="o" style="left:104px;top:68px;width:170px;height:16px;border-radius:6px"></div><div class="o" style="left:108px;top:96px;width:130px;height:195px;"></div><div class="o" style="left:250px;top:96px;width:130px;height:195px;"></div><div class="o" style="left:392px;top:96px;width:130px;height:195px;"></div><div class="o" style="left:534px;top:96px;width:130px;height:195px;"></div><div class="o" style="left:676px;top:96px;width:130px;height:195px;"></div><div class="o" style="left:818px;top:96px;width:130px;height:195px;"></div><div class="o" style="left:960px;top:96px;width:130px;height:195px;"></div><div class="o" style="left:1102px;top:96px;width:130px;height:195px;"></div><div class="o" style="left:104px;top:339px;width:170px;height:16px;border-radius:6px"></div><div class="o" style="left:108px;top:367px;width:130px;height:195px;"></div><div class="o" style="left:250px;top:367px;width:130px;height:195px;"></div><div class="o" style="left:392px;top:367px;width:130px;height:195px;"></div><div class="o" style="left:534px;top:367px;width:130px;height:195px;"></div><div class="o" style="left:676px;top:367px;width:130px;height:195px;"></div><div class="o" style="left:818px;top:367px;width:130px;height:195px;"></div><div class="o" style="left:960px;top:367px;width:130px;height:195px;"></div><div class="o" style="left:1102px;top:367px;width:130px;height:195px;"></div><div class="o" style="left:104px;top:610px;width:170px;height:16px;border-radius:6px"></div><div class="o" style="left:108px;top:638px;width:130px;height:195px;"></div><div class="o" style="left:250px;top:638px;width:130px;height:195px;"></div><div class="o" style="left:392px;top:638px;width:130px;height:195px;"></div><div class="o" style="left:534px;top:638px;width:130px;height:195px;"></div><div class="o" style="left:676px;top:638px;width:130px;height:195px;"></div><div class="o" style="left:818px;top:638px;width:130px;height:195px;"></div><div class="o" style="left:960px;top:638px;width:130px;height:195px;"></div><div class="o" style="left:1102px;top:638px;width:130px;height:195px;"></div></div>
+          <div class="cartao"></div>
+          <img class="logo splash-logo" src="./synk-logo.svg" alt="" style="display:none;left:28px;top:18px;width:28px;height:28px" />
+          <img class="logo wordmark" src="./synktv-wordmark.svg" alt="" style="left:28px;top:16px;width:108px;height:32px" />
+          <div class="pulso"><div class="o" style="left:187px;top:25px;width:52px;height:14px;border-radius:6px"></div><div class="o" style="left:257px;top:25px;width:62px;height:14px;border-radius:6px"></div><div class="o" style="left:337px;top:25px;width:58px;height:14px;border-radius:6px"></div><div class="o" style="left:413px;top:25px;width:64px;height:14px;border-radius:6px"></div><div class="o" style="left:495px;top:25px;width:60px;height:14px;border-radius:6px"></div><div class="o" style="left:1164px;top:12px;width:40px;height:40px;border-radius:20px"></div><div class="o" style="left:1216px;top:12px;width:40px;height:40px;border-radius:10px"></div><div class="o" style="left:56px;top:230px;width:120px;height:12px;border-radius:5px"></div><div class="o" style="left:56px;top:256px;width:420px;height:38px;border-radius:10px"></div><div class="o" style="left:56px;top:308px;width:260px;height:14px;border-radius:6px"></div><div class="o" style="left:56px;top:338px;width:520px;height:12px;border-radius:6px"></div><div class="o" style="left:56px;top:358px;width:460px;height:12px;border-radius:6px"></div><div class="o" style="left:56px;top:392px;width:170px;height:52px;border-radius:10px"></div><div class="o" style="left:238px;top:392px;width:210px;height:52px;border-radius:10px"></div><div class="o" style="left:28px;top:502px;width:170px;height:16px;border-radius:6px"></div><div class="o" style="left:32px;top:530px;width:214px;height:120px;border-radius:8px"></div><div class="o" style="left:258px;top:530px;width:214px;height:120px;border-radius:8px"></div><div class="o" style="left:484px;top:530px;width:214px;height:120px;border-radius:8px"></div><div class="o" style="left:710px;top:530px;width:214px;height:120px;border-radius:8px"></div><div class="o" style="left:936px;top:530px;width:214px;height:120px;border-radius:8px"></div><div class="o" style="left:1162px;top:530px;width:214px;height:120px;border-radius:8px"></div><div class="o" style="left:28px;top:694px;width:170px;height:16px;border-radius:6px"></div><div class="o" style="left:32px;top:722px;width:214px;height:120px;border-radius:8px"></div><div class="o" style="left:258px;top:722px;width:214px;height:120px;border-radius:8px"></div><div class="o" style="left:484px;top:722px;width:214px;height:120px;border-radius:8px"></div><div class="o" style="left:710px;top:722px;width:214px;height:120px;border-radius:8px"></div><div class="o" style="left:936px;top:722px;width:214px;height:120px;border-radius:8px"></div><div class="o" style="left:1162px;top:722px;width:214px;height:120px;border-radius:8px"></div></div>
         </div>
         <div class="modo modo-onboarding">
           <div class="marca"></div>
-          <img class="logo splash-logo" src="./synk-logo.png" alt="" style="left:48px;top:52px;width:64px;height:64px;border-radius:16px" />
+          <img class="logo splash-logo" src="./synk-logo.svg" alt="" style="left:48px;top:52px;width:64px;height:64px;border-radius:16px" />
           <div class="pulso"><div class="o" style="left:48px;top:138px;width:200px;height:30px;border-radius:8px"></div><div class="o" style="left:48px;top:178px;width:280px;height:14px;border-radius:6px"></div><div class="o" style="left:48px;top:528px;width:32px;height:32px;border-radius:16px"></div><div class="o" style="left:94px;top:530px;width:110px;height:14px;border-radius:6px"></div><div class="o" style="left:48px;top:582px;width:32px;height:32px;border-radius:16px"></div><div class="o" style="left:94px;top:584px;width:110px;height:14px;border-radius:6px"></div><div class="o" style="left:48px;top:636px;width:32px;height:32px;border-radius:16px"></div><div class="o" style="left:94px;top:638px;width:110px;height:14px;border-radius:6px"></div><div class="o" style="left:650px;top:180px;width:110px;height:12px;border-radius:5px"></div><div class="o" style="left:650px;top:202px;width:300px;height:28px;border-radius:8px"></div><div class="o" style="left:650px;top:240px;width:380px;height:14px;border-radius:6px"></div><div class="o" style="left:650px;top:288px;width:140px;height:12px;border-radius:5px"></div><div class="o" style="left:650px;top:306px;width:420px;height:48px;border-radius:12px"></div><div class="o" style="left:650px;top:370px;width:140px;height:12px;border-radius:5px"></div><div class="o" style="left:650px;top:388px;width:420px;height:48px;border-radius:12px"></div><div class="o" style="left:650px;top:466px;width:420px;height:52px;border-radius:12px"></div></div>
         </div>
       </div>
@@ -80,9 +94,16 @@
         if (p && p.logo_url) {
           var imgs = splash.getElementsByTagName("img");
           for (var i = 0; i < imgs.length; i++) {
+            if ((" " + imgs[i].className + " ").indexOf(" splash-logo ") === -1) continue;
             (function (img) {
-              img.onerror = function () { img.onerror = null; img.src = "./synk-logo.png"; };
+              img.onerror = function () { img.onerror = null; img.src = "./synk-logo.svg"; };
               img.src = p.logo_url;
+              // no cabeçalho a logo do provedor vem antes da marca SynkTV
+              if (img.parentNode && img.parentNode.className.indexOf("modo-home") !== -1) {
+                img.style.display = "block";
+                var marca = img.parentNode.getElementsByTagName("img")[1];
+                if (marca) marca.style.left = "64px";
+              }
             })(imgs[i]);
           }
         }
