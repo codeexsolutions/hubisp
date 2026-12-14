@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Synk TV — App de streaming com a marca do seu provedor</title>
+<link rel="icon" type="image/svg" href="../favicon/favicon.png">
+<meta name="description" content="Synk TV: um aplicativo de streaming white label, fornecido a provedores de internet para oferecer aos seus assinantes, com a marca do próprio provedor." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/style.css" />
+<style>
+  .synktv-wrap { max-width: 1040px; margin: 0 auto; padding: 120px 24px 40px; }
+  .synktv-hero { text-align: center; margin-bottom: 56px; }
+  .synktv-hero h1 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 40px; line-height: 1.15; margin: 10px 0 18px; }
+  .synktv-hero p { color: var(--text-dim); font-size: 17px; line-height: 1.7; max-width: 640px; margin: 0 auto 28px; }
+  .synktv-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .synktv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin: 48px 0; }
+  .synktv-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+  .synktv-card h3 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 17px; margin: 10px 0 8px; }
+  .synktv-card p { color: var(--text-dim); font-size: 14.5px; line-height: 1.6; }
+  .synktv-steps { counter-reset: passo; margin: 48px 0; }
+  .synktv-step { display: flex; gap: 18px; margin-bottom: 22px; }
+  .synktv-step .num { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: "Plus Jakarta Sans", sans-serif; }
+  .synktv-step h4 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 16px; margin: 4px 0 6px; }
+  .synktv-step p { color: var(--text-dim); font-size: 14.5px; line-height: 1.6; }
+  .platform-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin: 32px 0 8px; }
+  .platform-pill { border: 1px solid var(--border); border-radius: 999px; padding: 8px 18px; font-size: 14px; color: var(--text-dim); background: var(--surface); }
+  .synktv-cta { text-align: center; padding: 56px 24px; }
+  .synktv-cta h2 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 26px; margin-bottom: 14px; }
+  .synktv-cta p { color: var(--text-dim); margin-bottom: 24px; }
+  .section-divider { height: 1px; background: var(--border); margin: 48px 0; }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="../index.html#topo" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="../favicon/favicon.png" width="100%">
+      </span>
+      Synk<span class="brand-accent">ISP</span>
+    </a>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="https://wa.me/5585992989066?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Synk%20TV%20para%20o%20meu%20provedor" target="_blank" rel="noopener">Quero oferecer aos meus clientes</a>
+    </div>
+  </div>
+</header>
+
+<main class="synktv-wrap">
+
+  <section class="synktv-hero">
+    <p class="eyebrow eyebrow-center">Synk TV</p>
+    <h1>O app de streaming com a marca do seu provedor de internet</h1>
+    <p>
+      O Synk TV é fornecido pela Synk a provedores de internet que querem entregar aos seus
+      assinantes um aplicativo de streaming próprio — com a identidade visual do provedor, pronto
+      para Smart TV, Android TV e celular, sem a sua equipe precisar desenvolver nada do zero.
+    </p>
+    <div class="synktv-actions">
+      <a class="btn btn-primary btn-lg" href="https://wa.me/5585992989066?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Synk%20TV%20para%20o%20meu%20provedor" target="_blank" rel="noopener">Falar com a Synk</a>
+      <a class="btn btn-outline btn-lg" href="../index.html">Conhecer a plataforma Synk ISP</a>
+    </div>
+  </section>
+
+  <div class="platform-row">
+    <span class="platform-pill">Android TV</span>
+    <span class="platform-pill">Android (celular e tablet)</span>
+    <span class="platform-pill">Samsung Smart TV (Tizen)</span>
+    <span class="platform-pill">LG Smart TV (webOS)</span>
+    <span class="platform-pill">Roku</span>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <h2 class="section-title">O que o assinante encontra no app</h2>
+  <div class="synktv-grid">
+    <article class="synktv-card">
+      <h3>Catálogo organizado</h3>
+      <p>Filmes, séries e canais ao vivo separados por categorias, com busca rápida e navegação pensada para controle remoto.</p>
+    </article>
+    <article class="synktv-card">
+      <h3>Conta própria do assinante</h3>
+      <p>Cadastro simples com nome, email e senha, ou acesso direto para quem já possui uma assinatura ativa.</p>
+    </article>
+    <article class="synktv-card">
+      <h3>Continuar assistindo</h3>
+      <p>O app guarda o progresso de reprodução no próprio aparelho, para retomar de onde parou.</p>
+    </article>
+    <article class="synktv-card">
+      <h3>Controle de conteúdo por PIN</h3>
+      <p>Bloqueio configurável pelo próprio assinante para restringir categorias sensíveis, mantido localmente no aparelho.</p>
+    </article>
+    <article class="synktv-card">
+      <h3>Gestão de assinatura</h3>
+      <p>Status do plano e renovação acessíveis direto na tela de conta, sem precisar sair do app.</p>
+    </article>
+    <article class="synktv-card">
+      <h3>Pensado para TV</h3>
+      <p>Interface otimizada para controle remoto e telas grandes, com atenção a desempenho em aparelhos mais simples.</p>
+    </article>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <h2 class="section-title">Como funciona para o seu provedor</h2>
+  <div class="synktv-steps">
+    <div class="synktv-step">
+      <span class="num">1</span>
+      <div>
+        <h4>Seu provedor contrata o Synk TV</h4>
+        <p>A Synk prepara o app com o nome, logo e cores do seu provedor.</p>
+      </div>
+    </div>
+    <div class="synktv-step">
+      <span class="num">2</span>
+      <div>
+        <h4>O app é publicado nas lojas das plataformas suportadas</h4>
+        <p>Android, Android TV e as lojas de Smart TV parceiras, conforme a disponibilidade de cada uma.</p>
+      </div>
+    </div>
+    <div class="synktv-step">
+      <span class="num">3</span>
+      <div>
+        <h4>Seus assinantes instalam e criam a própria conta</h4>
+        <p>Cada cliente acessa o app com a marca do seu provedor, direto no aparelho que já usa.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="synktv-cta">
+    <h2>Quer oferecer o Synk TV com a marca do seu provedor?</h2>
+    <p>Fale com a nossa equipe e saiba como colocar o app no ar para os seus assinantes.</p>
+    <a class="btn btn-primary btn-lg" href="https://wa.me/5585992989066?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Synk%20TV%20para%20o%20meu%20provedor" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </section>
+
+</main>
+
+</body>
+</html>

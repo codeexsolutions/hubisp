@@ -18,6 +18,10 @@
       "destination": "/p.html"
     },
     {
+      "source": "/synk-tv",
+      "destination": "/synk-tv/index.html"
+    },
+    {
       "source": "/:path*",
       "destination": "/synktv-player/index.html"
     }
