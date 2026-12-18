@@ -7,9 +7,7 @@
       // caminhos relativos ("./synk-logo.svg", "./assets/…") seriam lidos a
       // partir de /filme/ e quebrariam. Nas TVs o app roda de arquivo
       // (file://) com rota de # — lá não muda nada.
-      // Só nesta cópia de deploy (synkisp.com.br/synktv-player): a raiz
-      // real do app é essa subpasta, não o domínio inteiro.
-      if (/^https?:$/.test(location.protocol)) document.write('<base href="/synktv-player/">');
+      if (/^https?:$/.test(location.protocol)) document.write('<base href="/">');
     </script>
     <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0, user-scalable=no" />
     <title>Synk TV</title>
@@ -49,7 +47,7 @@
         background: #090D15; background-image: radial-gradient(ellipse at 0% 0%, rgba(37,99,235,.25) 0%, rgba(5,7,11,0) 65%); }
       #splash img.logo { position: absolute; object-fit: contain; }
     </style>
-    <script defer src="./assets/index-CYW8EGHV.js"></script>
+    <script defer src="./assets/index-B9UrU6Vp.js"></script>
   </head>
   <body>
     <div id="splash">
